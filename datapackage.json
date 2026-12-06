@@ -1,4 +1,5 @@
 {
+  "upkeep": {"mode": "living", "refresh": "daily", "workflow": ".github/workflows/run.yml"},
   "name": "finance-vix",
   "title": "VIX - CBOE Volatility Index",
   "description": "Daily and monthly time-series of the CBOE Volatility Index (VIX) from January 1990 to present, including open, high, low, and close values. VIX measures the market's expectation of 30-day S&P 500 volatility derived from options prices and is widely known as the 'fear gauge'.",
