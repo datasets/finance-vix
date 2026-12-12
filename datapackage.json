@@ -1,8 +1,12 @@
 {
-  "upkeep": {"mode": "living", "refresh": "daily", "workflow": ".github/workflows/run.yml"},
+  "upkeep": {
+    "mode": "living",
+    "refresh": "daily",
+    "workflow": ".github/workflows/run.yml"
+  },
   "name": "finance-vix",
-  "title": "VIX - CBOE Volatility Index",
-  "description": "Daily and monthly time-series of the CBOE Volatility Index (VIX) from January 1990 to present, including open, high, low, and close values. VIX measures the market's expectation of 30-day S&P 500 volatility derived from options prices and is widely known as the 'fear gauge'.",
+  "title": "VIX: the stock market's fear gauge",
+  "description": "Wall Street's fear gauge hit its record high of about 83 in March 2020, as Covid shut down the world; on a typical day it sits near 18. Daily and monthly readings of the CBOE Volatility Index (VIX), which measures how much turbulence options traders expect in the S&P 500 over the next month, from 1990 to today.",
   "collection": "stock-market-data",
   "licenses": [
     {
@@ -21,43 +25,96 @@
   "views": [
     {
       "name": "vix-fear-index",
-      "title": "VIX Fear Index (1990–present)",
-      "description": "The CBOE Volatility Index (VIX) measures expected 30-day volatility of the S&P 500, derived from options prices — widely called the 'fear gauge'. Below 20 signals complacency; above 30 indicates fear; above 40 marks extreme panic. Historic spikes: 1998 (LTCM/Russia crisis ~45), 2008 financial crisis (peak 80), 2020 COVID crash (peak 82).",
-      "resources": ["vix-daily"],
+      "title": "The fear gauge spiked to about 80 in 2008 and 2020; it usually sits near 18",
+      "description": "Daily closing value of the VIX. Above 30 is usually read as fear in the market.",
+      "resources": [
+        "vix-daily"
+      ],
       "specType": "plot",
       "spec": {
-        "dateFields": ["DATE"],
+        "dateFields": [
+          "DATE"
+        ],
         "height": 400,
         "marginLeft": 55,
-        "x": { "label": null },
-        "y": { "label": "VIX Index", "grid": true },
+        "x": {
+          "label": null
+        },
+        "y": {
+          "label": "VIX (index points)",
+          "grid": true,
+          "domain": [
+            0,
+            90
+          ]
+        },
         "marks": [
           {
             "type": "ruleY",
-            "staticData": [{ "y": 20 }],
-            "y": "y", "stroke": "#fbbf24", "strokeDasharray": "4,4", "tip": false
-          },
-          {
-            "type": "ruleY",
-            "staticData": [{ "y": 30 }],
-            "y": "y", "stroke": "#f97316", "strokeDasharray": "4,4", "tip": false
-          },
-          {
-            "type": "text",
-            "staticData": [{ "x": "1990-06-01", "y": 21.5, "label": "Elevated (>20)" }],
-            "x": "x", "y": "y", "text": "label",
-            "fill": "#fbbf24", "fontSize": 11, "textAnchor": "start"
+            "staticData": [
+              {
+                "CLOSE": 30
+              }
+            ],
+            "y": "CLOSE",
+            "stroke": "#8b929d",
+            "strokeDasharray": "4,4",
+            "tip": false
           },
           {
             "type": "text",
-            "staticData": [{ "x": "1990-06-01", "y": 31.5, "label": "Fear (>30)" }],
-            "x": "x", "y": "y", "text": "label",
-            "fill": "#f97316", "fontSize": 11, "textAnchor": "start"
+            "staticData": [
+              {
+                "DATE": "1993-01-01",
+                "CLOSE": 32,
+                "label": "30: fear"
+              }
+            ],
+            "x": "DATE",
+            "y": "CLOSE",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "start",
+            "dx": 6
           },
           {
             "type": "line",
-            "x": "DATE", "y": "CLOSE",
-            "stroke": "#6366f1", "strokeWidth": 1.5, "tip": true
+            "x": "DATE",
+            "y": "CLOSE",
+            "stroke": "#111827",
+            "tip": true
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "DATE": "2008-11-20",
+                "CLOSE": 80.86,
+                "label": "Nov 2008: 81"
+              }
+            ],
+            "x": "DATE",
+            "y": "CLOSE",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "end",
+            "dx": -6
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "DATE": "2020-03-16",
+                "CLOSE": 82.69,
+                "label": "Mar 2020: 83"
+              }
+            ],
+            "x": "DATE",
+            "y": "CLOSE",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "end",
+            "dx": -6
           }
         ]
       }
