@@ -6,7 +6,7 @@
   },
   "name": "finance-vix",
   "title": "VIX: the stock market's fear gauge",
-  "description": "Wall Street's fear gauge hit its record high of about 83 in March 2020, as Covid shut down the world; on a typical day it sits near 18. Daily and monthly readings of the CBOE Volatility Index (VIX), which measures how much turbulence options traders expect in the S&P 500 over the next month, from 1990 to today.",
+  "description": "Wall Street's fear gauge closed at a record of about 83 in March 2020, as Covid shut down the world; on a typical day it sits near 18. Daily and monthly readings of the CBOE Volatility Index (VIX), which measures how much turbulence options traders expect in the S&P 500 over the next month, from 1990 to today.",
   "collection": "stock-market-data",
   "licenses": [
     {
